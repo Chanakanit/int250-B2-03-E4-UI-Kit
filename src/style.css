@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
+    --color-secondary: #334155;
+    --color-secondary-hover: #1E293B;
+
+    --color-success-light: #DCFCE7;
+    --color-success: #059669;
+    --color-success-text: #166534;
+
+    --color-warning-light: #FEF08A;
+    --color-warning-text: #854D0E;
+
+    --color-error-light: #FEE2E2;
+    --color-error-text: #991B1B;
+
+    --color-neutral-light: #F1F5F9;
+    --color-neutral: #CBD5E1;
+    --color-neutral-text: #475569;
+}
+
+@layer components {
+    .btn {
+        @apply px-4 py-3 rounded-lg border text-xs font-medium;
+    }
+    .btn-primary {
+        @apply border-primary bg-primary hover:border-primary-hover hover:bg-primary-hover text-white;
+    }
+    .btn-secondary {
+        @apply border-secondary bg-secondary hover:border-secondary-hover hover:bg-secondary-hover text-white;
+    }
+    .btn-outline {
+        @apply border-primary text-primary hover:border-white hover:text-white hover:bg-primary bg-white;
+    }
+    .btn-disable {
+        @apply disabled:border-slate-300 disabled:bg-slate-300 disabled:text-slate-600 disabled:cursor-not-allowed;
+    }
+    .btn-detail {
+        @apply text-neutral-text border-neutral
+    }
+    .card {
+        @apply p-4 border border-gray-200 bg-white rounded-xl shadow-sm space-y-4;
+    }
+
+}
+
+@layer utilities {
+    .title {
+        @apply text-xl font-bold;
+    }
+    .subtitle {
+        @apply text-sm text-gray-600;
+    }
+    .card-title  {
+        @apply font-semibold
+    }
+    .card-subtitle {
+        @apply text-xs text-gray-600;
+    }
+    .card-layout {
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4
+    }
+    .badges {
+        @apply rounded-full text-xs font-bold px-3 py-1.5
+    }
+    .alert {
+        @apply border p-3 rounded-lg
+    }
+    
+    .success {
+        @apply text-success-text bg-success-light;
+    }
+    .warning {
+        @apply text-warning-text bg-warning-light;
+    }
+    .error {
+        @apply text-error-text bg-error-light;
+    }
+    .neutral {
+        @apply text-neutral-text bg-neutral-light;
+    }
+    .reusable {
+        @apply text-neutral-text text-xs
+    }
+}
+
+@layer base {
+    input, select, textarea {
+        @apply border border-gray-400 p-3 rounded-lg text-sm placeholder:text-gray-400 placeholder:text-sm
+    }
+    label {
+        @apply text-sm font-medium
+    }
+}
